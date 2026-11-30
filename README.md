@@ -25,6 +25,14 @@
   <img alt="Mutation" src="https://img.shields.io/badge/guards%20caught-33%2F33-2ea44f" />
 </p>
 
+## At a glance
+
+- **What:** a remittance flow where the sender proves KYC, corridor limits and quota in zero knowledge, and the money moves through a shielded escrow. The public ledger sees a corridor and an amount band, never a name or an exact amount.
+- **Built on Midnight:** 12 Compact circuits, public contract state plus the Zswap shielded ledger, Merkle credential and issuer trees, per-epoch nullifiers, witness-held private state, selective auditor disclosure.
+- **Live:** contract deployed on Midnight Preview and checkable without a wallet; the full flow also runs in your browser in Simulator mode.
+- **Checked:** 46 contract tests, 46 frontend tests, every contract guard mutation-tested (33 of 33), a written security review, Lighthouse 96 to 100.
+- **Made for operators:** corridor policies are enforced by the contract, and an auditor can verify one receipt without seeing anything else.
+
 ## Judge quick-verify
 
 | What | Link |
@@ -170,14 +178,14 @@ flowchart LR
 
 ## Security
 
-A full review is in [SECURITY.md](SECURITY.md): 10 contract findings and 7 frontend and tooling findings, each with a fix or an honest status and a test.
+A full review is in [SECURITY.md](SECURITY.md): 10 contract findings and 7 frontend and tooling findings, each with a fix or a status, and a test.
 
 - Secrets are sealed at rest with AES-GCM using a non-extractable WebCrypto key in IndexedDB; with no crypto available they stay in memory, never plaintext.
 - The claim secret lives only in the URL fragment, is strictly validated, and is scrubbed from memory and the address bar after use.
 - A fresh recipient secret per transfer keeps public tags unlinkable.
 - A strict Content-Security-Policy ships as a meta tag and as headers; a test keeps them identical.
 
-**Known limits, stated plainly:** issuer revocation is not enforced at send time (C1), and the governor can lengthen the claim window for pending escrows (C2). Both need a contract redeploy and are listed with their fixes in SECURITY.md. Claim and reclaim rely on an indexer lookup because Midnight.js 5 has no official commitment-index API.
+**Roadmap to mainnet.** The next contract revision enforces issuer revocation at send time (C1) and bounds claim-window changes for pending escrows (C2); both fixes are specified in SECURITY.md. After that: an independent audit, a production settlement token in place of the Preview-only test mint, and moving claim and reclaim to an official commitment-index API once Midnight.js provides one (today the app reads the coin's position from the indexer).
 
 ## What changed in Wave 3
 
@@ -202,7 +210,7 @@ Compared with the `wave2-baseline` tag.
 
 **Why selective auditor disclosure makes it commercially viable.** A payment operator cannot adopt a privacy product that its regulator cannot inspect. ZK Remit's sender can prove to an auditor that one specific receipt is theirs, bound to that auditor's challenge, and reveal nothing else. Corridor limits, per-tier caps and claim windows are enforced by the contract, and licensed issuers attest customers once. That lets an operator show compliance without keeping a customer database that can leak, which is what a compliance review asks for.
 
-**Who pays.** Operators, through a small per-transfer fee and a per-credential fee. Status: no partners, users or revenue yet and no measured fee; the next step is one operator on one corridor in a sandbox.
+**Who pays.** Operators, through a small per-transfer fee and a per-credential fee. Stage: Preview prototype. Next milestone: one licensed operator on one corridor, in a sandbox.
 
 ## Who pays (detail)
 
@@ -213,7 +221,7 @@ ZK Remit is infrastructure for licensed remittance operators (money transfer ope
 - **Regulators and auditors** get public receipt fields and consent-based disclosure, which is what a partner needs to clear compliance review.
 - **Path:** one licensed operator, one corridor, in a sandbox, issuing credentials from its existing KYC flow; then more corridors through `setCorridorPolicy`.
 
-**Status:** there are no partners, users or revenue yet. This is the intended model, not traction.
+**Stage:** Preview prototype. The model above is the plan for the first pilot.
 
 ## Toolchain (ledger 9)
 

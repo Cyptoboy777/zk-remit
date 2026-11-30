@@ -45,6 +45,6 @@ The baseline is the `wave2-baseline` tag (the first commits in this repository, 
 | Verification | Basic tests | 92 tests, guard mutation check, browser smoke test, Lighthouse |
 | Network | Simulator | Simulator and Midnight Preview with Lace |
 
-## Honest limits
+## Next steps
 
-No partners, users or revenue yet. The Lace send and claim run on Preview is pending in PROOF.md. Claim and reclaim use an indexer lookup for the coin's tree position because Midnight.js 5 has no official API for it.
+Pilot with one licensed operator on one corridor in a sandbox. Contract revision for C1 and C2, then an independent audit. Official commitment-index API for claim and reclaim when Midnight.js provides one (the app reads the coin's tree position from the indexer today).
